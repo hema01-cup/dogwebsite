@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Before & After | Pawsitive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8b4513;
+            --secondary-color: #d2691e;
+            --accent-color: #ffb347;
+            --light-bg: #fff9f0;
+            --dark-brown: #5d4037;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(139, 69, 19, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo::before {
+            content: "🐾 ";
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--dark-brown);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            min-width: 200px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark-brown);
+            white-space: nowrap;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.8), rgba(210, 105, 30, 0.8)), 
+                        url('https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+       
+        .before-after-section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h1 {
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .transformation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .transformation-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .transformation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.15);
+        }
+        
+        .image-slider-container {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .image-slider {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-slider img {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+        }
+        
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            opacity: 0;
+        }
+        
+        .transformation-card:hover .slider-button {
+            opacity: 1;
+        }
+        
+        .slider-button:hover {
+            background-color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .slider-button.prev {
+            left: 15px;
+        }
+        
+        .slider-button.next {
+            right: 15px;
+        }
+        
+        .image-labels {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background-color: var(--light-bg);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .transformation-content {
+            padding: 25px;
+        }
+        
+        .transformation-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .dog-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-top: 5px;
+        }
+        
+        .transformation-story {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .adoption-date {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .comparison-container {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-before, .comparison-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .comparison-before img, .comparison-after img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .comparison-after {
+            width: 50%;
+            border-right: 3px solid white;
+        }
+        
+        .comparison-slider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background-color: white;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+        
+        .comparison-slider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .comparison-slider::after {
+            content: '↔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background-color: var(--dark-brown);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .transformation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .transformation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .section-header h1 {
+                font-size: 32px;
+            }
+            
+            .image-slider-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Pawsitive</a>
+            
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dogs.html">Dogs</a></li>
+                <li class="dropdown">
+                    <a href="#">Dogfood ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item active" href="puppy-food.html">Puppy Food</a></li>
+                        <li><a class="dropdown-item" href="adult-food.html">Adult Dog Food</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">More ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="fundraising.html">Fundraising</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="Buy.html">Buy</a></li>
+                        <li><a href="location.html">Location</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="adoption.html">Adopt</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="before-after.html">Before-After</a></li>                
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Before & After Transformations 🐕</h1>
+            <p>Witness the incredible journeys of rescue dogs finding their forever homes</p>
+        </div>
+    </header>
+
+    <section class="before-after-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Miracle Transformations</h1>
+                <p>See how love, care, and a forever home can completely change a dog's life</p>
+            </div>
+
+            <div class="transformation-grid">
+                <div class="transformation-card">
+                    <div class="image-slider-container">
+                        <div class="image-slider" id="slider1">
+                            <img src="images/RexBefore.jpg" alt="Rex Before Adoption" 
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="images/RexAfter.jpg" alt="Rex After Adoption" 
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <button class="slider-button prev" onclick="moveSlider('slider1', -1)">‹</button>
+                        <button class="slider-button next" onclick="moveSlider('slider1', 1)">›</button>
+                        <div class="slider-controls">
+                            <div class="slider-dot active" onclick="showSlide('slider1', 0)"></div>
+                            <div class="slider-dot" onclick="showSlide('slider1', 1)"></div>
+                        </div>
+                    </div>
+                    <div class="image-labels">
+                        <span>Before Rescue</span>
+                        <span>After Adoption</span>
+                    </div>
+                    <div class="transformation-content">
+                        <h3>Rex's Journey</h3>
+                        <div class="dog-info">
+                            <div class="info-item">
+                                <div class="info-label">Breed</div>
+                                <div class="info-value">German Shepherd</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Age</div>
+                                <div class="info-value">3 Years</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Rescued</div>
+                                <div class="info-value">June 2023</div>
+                            </div>
+                        </div>
+                        <p class="transformation-story">
+                            Found malnourished and frightened, Rex was rescued from an abandoned building. 
+                            After months of rehabilitation and love, he transformed into a confident, 
+                            playful companion who now enjoys long walks and cuddle sessions.
+                        </p>
+                        <span class="adoption-date">Adopted on: August 15, 2023</span>
+                    </div>
+                </div>
+
+                <div class="transformation-card">
+                    <div class="image-slider-container">
+                        <div class="image-slider" id="slider2">
+                            <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Luna Before Adoption" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Luna After Adoption" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <button class="slider-button prev" onclick="moveSlider('slider2', -1)">‹</button>
+                        <button class="slider-button next" onclick="moveSlider('slider2', 1)">›</button>
+                        <div class="slider-controls">
+                            <div class="slider-dot active" onclick="showSlide('slider2', 0)"></div>
+                            <div class="slider-dot" onclick="showSlide('slider2', 1)"></div>
+                        </div>
+                    </div>
+                    <div class="image-labels">
+                        <span>Before Rescue</span>
+                        <span>After Adoption</span>
+                    </div>
+                    <div class="transformation-content">
+                        <h3>yuri's Transformation</h3>
+                        <div class="dog-info">
+                            <div class="info-item">
+                                <div class="info-label">Breed</div>
+                                <div class="info-value">Golden Retriever</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Age</div>
+                                <div class="info-value">2 Years</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Rescued</div>
+                                <div class="info-value">March 2023</div>
+                            </div>
+                        </div>
+                        <p class="transformation-story">
+                            Luna was found with severe anxiety and trust issues. With patience and 
+                            consistent training, she blossomed into a loving family dog who now 
+                            enjoys playing fetch and giving gentle kisses.
+                        </p>
+                        <span class="adoption-date">Adopted on: May 22, 2023</span>
+                    </div>
+                </div>
+
+                <div class="transformation-card">
+                    <div class="image-slider-container">
+                        <div class="image-slider" id="slider3">
+                            <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Max Before Adoption" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img src="https://images.unsplash.com/photo-1554456854-55a089fd4cb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="bax After Adoption" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <button class="slider-button prev" onclick="moveSlider('slider3', -1)">‹</button>
+                        <button class="slider-button next" onclick="moveSlider('slider3', 1)">›</button>
+                        <div class="slider-controls">
+                            <div class="slider-dot active" onclick="showSlide('slider3', 0)"></div>
+                            <div class="slider-dot" onclick="showSlide('slider3', 1)"></div>
+                        </div>
+                    </div>
+                    <div class="image-labels">
+                        <span>Before Rescue</span>
+                        <span>After Adoption</span>
+                    </div>
+                    <div class="transformation-content">
+                        <h3>Max's New Life</h3>
+                        <div class="dog-info">
+                            <div class="info-item">
+                                <div class="info-label">Breed</div>
+                                <div class="info-value">Beagle Mix</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Age</div>
+                                <div class="info-value">4 Years</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Rescued</div>
+                                <div class="info-value">January 2023</div>
+                            </div>
+                        </div>
+                        <p class="transformation-story">
+                            Rescued from a puppy mill, Max had never experienced love or proper care. 
+                            Today, he's a happy, healthy dog who loves belly rubs, long naps in the sun, 
+                            and chasing squirrels in the backyard.
+                        </p>
+                        <span class="adoption-date">Adopted on: March 10, 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 80px;">
+                <h2>Interactive Comparison</h2>
+                <p>Drag the slider to see the transformation</p>
+            </div>
+            
+            <div class="comparison-container" id="comparisonContainer">
+                <div class="comparison-before">
+                    <img src="images/RexBefore.jpg" alt="Rex Before" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="comparison-after">
+                    <img src="images/RexAfter.jpg" alt="Rex After" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="comparison-slider" id="comparisonSlider"></div>
+            </div>
+        </div>
+    </section>
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Create Your Own Success Story?</h2>
+            <p>Adopt a dog and witness the incredible transformation that love can bring</p>
+            <a href="adopt.html" class="btn-primary">Adopt a Dog Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Pawsitive Dog Adoption Centre. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 12px; opacity: 0.8;">Every adoption creates a new before-and-after story</p>
+        </div>
+    </footer>
+
+    <script>
+       
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+
+        let currentSlides = {
+            slider1: 0,
+            slider2: 0,
+            slider3: 0
+        };
+
+        function showSlide(sliderId, index) {
+            const slider = document.getElementById(sliderId);
+            const dots = slider.parentElement.querySelectorAll('.slider-dot');
+            
+            currentSlides[sliderId] = index;
+            slider.style.transform = `translateX(-${index * 50}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function moveSlider(sliderId, direction) {
+            const slider = document.getElementById(sliderId);
+            const totalSlides = 2; // Only before/after images
+            let newIndex = currentSlides[sliderId] + direction;
+            
+            if (newIndex < 0) newIndex = totalSlides - 1;
+            if (newIndex >= totalSlides) newIndex = 0;
+            
+            showSlide(sliderId, newIndex);
+        }
+        setInterval(() => {
+            Object.keys(currentSlides).forEach(sliderId => {
+                moveSlider(sliderId, 1);
+            });
+        }, 5000);
+
+        const comparisonContainer = document.getElementById('comparisonContainer');
+        const comparisonSlider = document.getElementById('comparisonSlider');
+        const comparisonAfter = document.querySelector('.comparison-after');
+
+        let isDragging = false;
+
+        comparisonSlider.addEventListener('mousedown', startDrag);
+        comparisonSlider.addEventListener('touchstart', startDrag);
+
+        function startDrag(e) {
+            isDragging = true;
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('touchmove', onDrag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchend', stopDrag);
+            e.preventDefault();
+        }
+
+        function onDrag(e) {
+            if (!isDragging) return;
+            
+            const containerRect = comparisonContainer.getBoundingClientRect();
+            let x = e.clientX || (e.touches && e.touches[0].clientX);
+            
+            if (!x) return;
+            
+            x -= containerRect.left;
+            let percentage = (x / containerRect.width) * 100;
+            
+            percentage = Math.max(0, Math.min(100, percentage));
+            
+            comparisonAfter.style.width = `${percentage}%`;
+            comparisonSlider.style.left = `${percentage}%`;
+        }
+
+        function stopDrag() {
+            isDragging = false;
+            document.removeEventListener('mousemove', onDrag);
+            document.removeEventListener('touchmove', onDrag);
+            document.removeEventListener('mouseup', stopDrag);
+            document.removeEventListener('touchend', stopDrag);
+        }
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('nav-links');
+            const toggle = document.getElementById('menu-toggle');
+            
+            if (!menu.contains(event.target) && !toggle.contains(event.target) && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

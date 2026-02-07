@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Pawsitive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+     <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+ <nav class="navbar">
+    <div class="logo">Pawsitive</div>
+
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dogs.html">Dogs</a></li>
+        <li class="nav-item dropdown">
+        <a href="#">Dogfood ▾</a>
+           <ul class="dropdown-menu">
+                <li><a class="dropdown-item active" href="puppy-food.html">Puppy Food</a></li>
+                <li><a class="dropdown-item" href="adult-food.html">Adult Dog Food</a></li>
+           </ul>
+        </li>
+
+                 
+
+        <li class="dropdown">
+            <a href="#">More ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="events.html">Events</a></li>
+                <li><a href="fundraising.html">Fundraising</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="Buy.html">Buy</a></li>
+                <li><a href="location.html">Location</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="adoption.html">Adopt</a><li>
+                <li><a href="login.html">Login</a></li>
+                
+            </ul>
+        </li>
+
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="register.html">Register</a></li>
+    </ul>
+</nav>
+
+
+<header class="page-header">
+    <h1>Register With Pawsitive</h1>
+    <p>Join us and take the first step towards adopting a loving dog 🐾</p>
+</header>
+
+<section class="register-section">
+    <form class="register-form">
+
+        <h2>Personal Information</h2>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Mobile Number" required>
+        <textarea placeholder="Home Address"></textarea>
+
+        <h2>Adoption Preferences</h2>
+        <select required>
+            <option value="">Select Dog Type</option>
+            <option>Puppy</option>
+            <option>Adult</option>
+        </select>
+
+        <select>
+            <option value="">Preferred Breed</option>
+            <option>Golden Retriever</option>
+            <option>Black Labrador</option>
+            <option>Mixed Breed</option>
+            <option>Chihuahua</option>
+            <option>Doberman</option>
+            <option>Pomeranian</option>
+            <option>Griffon</option>
+        </select>
+
+        <label>
+            <input type="radio" name="experience"> First-time dog owner
+        </label>
+        <label>
+            <input type="radio" name="experience"> Experienced dog owner
+        </label>
+
+        <h2>Account Details</h2>
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+
+        <label class="terms">
+            <input type="checkbox" required> I agree to the terms and conditions
+        </label>
+
+        <button type="submit" class="btn-primary">Register</button>
+
+    </form>
+</section>
+
+<footer>
+    <p>© 2025 Pawsitive Dog Adoption Centre</p>
+</footer>
+
+</body>
+</html>
+

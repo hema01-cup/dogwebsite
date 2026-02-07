@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🐾 Pawsitive | Adult Dog Food Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body>
+   
+     <nav class="navbar">
+    <div class="logo">Pawsitive</div>
+
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+
+    <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dogs.html">Dogs</a></li>
+        <li class="nav-item dropdown">
+        <a href="#">Dogfood ▾</a>
+           <ul class="dropdown-menu">
+                <li><a class="dropdown-item active" href="puppy-food.html">Puppy Food</a></li>
+                <li><a class="dropdown-item" href="adult-food.html">Adult Dog Food</a></li>
+           </ul>
+        </li>
+
+                 
+
+        <li class="dropdown">
+            <a href="#">More ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="events.html">Events</a></li>
+                <li><a href="fundraising.html">Fundraising</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="Buy.html">Buy</a></li>
+                <li><a href="location.html">Location</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="adoption.html">Adopt</a><li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="before-after.html">Before-After</a></li>
+                
+            </ul>
+        </li>
+
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="register.html">Register</a></li>
+    </ul>
+</nav>
+
+    <header class="page-header py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Adult Dog Nutrition Guide</h1>
+            <p class="lead">Maintain optimal health and vitality for your adult dog</p>
+        </div>
+    </header>
+    <main class="container my-5">
+       
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title h4 mb-3">Adult Dog Feeding Requirements</h2>
+
+                        <h5>Key Considerations for Adult Dogs:</h5>
+                        <ol>
+                            <li>Determine ideal body weight
+                                <ul>
+                                    <li>Use body condition scoring</li>
+                                    <li>Consult with your veterinarian</li>
+                                    <li>Adjust for breed-specific needs</li>
+                                </ul>
+                            </li>
+                            <li>Choose appropriate food type
+                                <ul>
+                                    <li>Active dogs need high-protein diets</li>
+                                    <li>Less active dogs need calorie control</li>
+                                    <li>Special diets for health conditions</li>
+                                </ul>
+                            </li>
+                            <li>Establish consistent feeding schedule</li>
+                            <li>Monitor weight and adjust portions</li>
+                        </ol>
+                        
+                       
+                        <h5 class="mt-4">Adult Dog Feeding Guidelines</h5>
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Dog Weight</th>
+                                    <th>Low Activity</th>
+                                    <th>Moderate Activity</th>
+                                    <th>High Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="2">10-25 lbs</td>
+                                    <td>3/4 - 1 cup</td>
+                                    <td>1 - 1.5 cups</td>
+                                    <td>1.5 - 2 cups</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="text-center"><small>Divide into 2 meals daily</small></td>
+                                </tr>
+                                <tr>
+                                    <td>26-50 lbs</td>
+                                    <td>1.5 - 2 cups</td>
+                                    <td>2 - 3 cups</td>
+                                    <td>3 - 4 cups</td>
+                                </tr>
+                                <tr>
+                                    <td>51-75 lbs</td>
+                                    <td>2 - 2.5 cups</td>
+                                    <td>3 - 4 cups</td>
+                                    <td>4 - 5 cups</td>
+                                </tr>
+                                <tr>
+                                    <td>76+ lbs</td>
+                                    <td>2.5 - 3 cups</td>
+                                    <td>4 - 5 cups</td>
+                                    <td>5 - 6 cups</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Food Recommendation Tool</h3>
+                        <p>Select your dog's characteristics for personalized food suggestions:</p>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Activity Level</label>
+                                <select class="form-select" id="activityLevel">
+                                    <option value="low">Low (mostly indoors)</option>
+                                    <option value="medium" selected>Medium (daily walks)</option>
+                                    <option value="high">High (very active/working dog)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Coat Type</label>
+                                <select class="form-select" id="coatType">
+                                    <option value="short">Short hair</option>
+                                    <option value="medium" selected>Medium hair</option>
+                                    <option value="long">Long hair</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Age (years)</label>
+                                <input type="number" class="form-control" id="dogAge" value="3" min="1" max="15">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Weight (lbs)</label>
+                                <input type="number" class="form-control" id="dogWeight" value="30" min="5" max="200">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-warning" onclick="recommendFood()">Get Recommendation</button>
+                        
+                        <div id="foodRecommendation" class="mt-3 p-3 border rounded" style="display: none;">
+                            <h5>Recommended for your dog:</h5>
+                            <p id="recommendationText"></p>
+                            <button class="btn btn-sm btn-primary" onclick="addRecommendedToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+               
+                <div class="special-offer">
+                    <h4><i class="fas fa-star me-2"></i>Special Offer!</h4>
+                    <p>Buy any 2 adult dog food products and get 15% off your entire order!</p>
+                    <button class="btn btn-dark w-100" onclick="applyDiscount()">Apply Discount Code: ADULT15</button>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Common Adult Dog Health Issues</h3>
+                        <ul>
+                            <li>Weight gain and obesity</li>
+                            <li>Dental problems</li>
+                            <li>Joint issues (arthritis)</li>
+                            <li>Skin and coat problems</li>
+                            <li>Digestive sensitivities</li>
+                            <li>Reduced energy levels</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Activity Levels</h3>
+                        <p>Choose food based on activity:</p>
+                        <span class="activity-level low-activity">Low Activity</span>
+                        <span class="activity-level medium-activity">Medium Activity</span>
+                        <span class="activity-level high-activity">High Activity</span>
+                        
+                        <div class="mt-3" style="padding: 10px; background-color: #f0f8ff; border-radius: 5px;">
+                            <p style="color: #0066cc; margin: 0; font-size: 0.9rem;">
+                                <i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Active dogs need more protein and fat for energy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Adult Dog Food Products</h2>
+            </div>
+            
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/adult-food1.jpg" class="card-img-top" alt="Active Adult Formula" onerror="this.src='https://via.placeholder.com/300x200?text=Active+Adult+Formula'">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Active Adult Formula</h5>
+                        <p class="card-text">High-protein formula for active adult dogs with chicken and rice.</p>
+                        <div class="mt-auto">
+                            <p class="fw-bold text-primary">Rs 632.99</p>
+                            <button class="btn btn-sm btn-outline-primary mb-2" onclick="addToCart('Active Adult Formula', 32.99, 'images/adult-food1.jpg')">
+                                Add to Cart
+                            </button>
+                            <a href="buy.html?product=active-adult" class="btn btn-sm btn-warning w-100">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+   \
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/adult-food2.jpg" class="card-img-top" alt="Weight Control Formula" onerror="this.src='https://via.placeholder.com/300x200?text=Weight+Control'">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Weight Control Formula</h5>
+                        <p class="card-text">Reduced calorie formula with L-carnitine for weight management.</p>
+                        <div class="mt-auto">
+                            <p class="fw-bold text-primary">Rs 229.99</p>
+                            <button class="btn btn-sm btn-outline-primary mb-2" onclick="addToCart('Weight Control Formula', 29.99, 'images/adult-food2.jpg')">
+                                Add to Cart
+                            </button>
+                            <a href="buy.html?product=weight-control" class="btn btn-sm btn-warning w-100">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/adult-food3.jpg" class="card-img-top" alt="Sensitive Stomach Formula" onerror="this.src='https://via.placeholder.com/300x200?text=Sensitive+Stomach'">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Sensitive Stomach Formula</h5>
+                        <p class="card-text">Easy-to-digest formula with probiotics for digestive health.</p>
+                        <div class="mt-auto">
+                            <p class="fw-bold text-primary">Rs 536.99</p>
+                            <button class="btn btn-sm btn-outline-primary mb-2" onclick="addToCart('Sensitive Stomach Formula', 36.99, 'images/adult-food3.jpg')">
+                                Add to Cart
+                            </button>
+                            <a href="buy.html?product=sensitive-stomach" class="btn btn-sm btn-warning w-100">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="images/adult-food4.jpg" class="card-img-top" alt="Joint Care Formula" onerror="this.src='https://via.placeholder.com/300x200?text=Joint+Care'">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Joint Care Formula</h5>
+                        <p class="card-text">With glucosamine and chondroitin for joint health and mobility.</p>
+                        <div class="mt-auto">
+                            <p class="fw-bold text-primary"Rs 139.99</p>
+                            <button class="btn btn-sm btn-outline-primary mb-2" onclick="addToCart('Joint Care Formula', 39.99, 'images/adult-food4.jpg')">
+                                Add to Cart
+                            </button>
+                            <a href="buy.html?product=joint-care" class="btn btn-sm btn-warning w-100">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title text-center mb-4">Free Adult Dog Nutrition Consultation</h2>
+                        
+                        <form id="adultNutritionForm" onsubmit="return validateAdultForm()">
+                            <div class="mb-3">
+                                <label for="adultName" class="form-label">Your Name *</label>
+                                <input type="text" class="form-control" id="adultName" placeholder="Enter your name">
+                                <div class="invalid-feedback" id="adultNameError"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="adultEmail" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="adultEmail" placeholder="your@email.com">
+                                <div class="invalid-feedback" id="adultEmailError"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="dogBreed" class="form-label">Dog's Breed</label>
+                                <select class="form-select" id="dogBreed">
+                                    <option selected>Select breed</option>
+                                    <option>Mixed Breed</option>
+                                    <option>Small Breed (under 20 lbs)</option>
+                                    <option>Medium Breed (20-50 lbs)</option>
+                                    <option>Large Breed (50+ lbs)</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Primary Concern</label>
+                                <div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="concern" id="weightConcern" value="weight">
+                                        <label class="form-check-label" for="weightConcern">Weight Management</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="concern" id="energyConcern" value="energy">
+                                        <label class="form-check-label" for="energyConcern">Low Energy</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="concern" id="jointConcern" value="joint">
+                                        <label class="form-check-label" for="jointConcern">Joint Health</label>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div class="mb-3">
+                                <label class="form-label">Additional Information</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="currentFood" value="currentFood">
+                                    <label class="form-check-label" for="currentFood">Want to switch from current food</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="treats" value="treats">
+                                    <label class="form-check-label" for="treats">Interested in healthy treats</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="seniorPrep" value="seniorPrep">
+                                    <label class="form-check-label" for="seniorPrep">Preparing for senior years</label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-warning btn-lg">Get Personalized Plan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Pawsitive Dog Adoption Centre</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(`${name} added to cart! 🛒`);
+        }
+        
+        function recommendFood() {
+            const activity = document.getElementById('activityLevel').value;
+            const coat = document.getElementById('coatType').value;
+            const age = parseInt(document.getElementById('dogAge').value);
+            const weight = parseInt(document.getElementById('dogWeight').value);
+            
+            let recommendation = "";
+            
+            if (activity === 'high') {
+                recommendation = "We recommend <strong>Active Adult Formula</strong> with high protein (32%+) for energy and muscle maintenance.";
+            } else if (activity === 'low' && weight > 50) {
+                recommendation = "We recommend <strong>Weight Control Formula</strong> with reduced calories and L-carnitine for weight management.";
+            } else if (age > 5) {
+                recommendation = "We recommend <strong>Joint Care Formula</strong> with glucosamine and chondroitin for joint health.";
+            } else if (coat === 'long') {
+                recommendation = "We recommend <strong>Coat Health Formula</strong> with omega fatty acids for shiny, healthy coat.";
+            } else {
+                recommendation = "We recommend <strong>Premium Adult Maintenance Formula</strong> for balanced nutrition.";
+            }
+            
+            document.getElementById('recommendationText').innerHTML = recommendation;
+            document.getElementById('foodRecommendation').style.display = 'block';
+        }
+        
+        function addRecommendedToCart() {
+            addToCart('Recommended Adult Dog Food', 34.99, 'images/recommended-food.jpg');
+        }
+
+        function applyDiscount() {
+            alert('Discount code ADULT15 applied! 15% off will be calculated at checkout.');
+        }
+        
+        function validateAdultForm() {
+            let isValid = true;
+            
+            const name = document.getElementById('adultName');
+            const nameError = document.getElementById('adultNameError');
+            if (!name.value.trim()) {
+                name.classList.add('is-invalid');
+                nameError.textContent = 'Please enter your name';
+                isValid = false;
+            } else {
+                name.classList.remove('is-invalid');
+            }
+            
+            z
+            const email = document.getElementById('adultEmail');
+            const emailError = document.getElementById('adultEmailError');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email.value.trim()) {
+                email.classList.add('is-invalid');
+                emailError.textContent = 'Email is required';
+                isValid = false;
+            } else if (!emailPattern.test(email.value)) {
+                email.classList.add('is-invalid');
+                emailError.textContent = 'Please enter a valid email address';
+                isValid = false;
+            } else {
+                email.classList.remove('is-invalid');
+            }
+            
+            if (isValid) {
+                alert('Thank you! Your adult dog nutrition consultation has been scheduled.');
+                document.getElementById('adultNutritionForm').reset();
+            }
+            
+            return false; 
+        }
+        
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+           
+            const recommender = document.getElementById('foodRecommender');
+            if (recommender) {
+                recommender.addEventListener('mouseover', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+                recommender.addEventListener('mouseout', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
